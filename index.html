@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dharitri Architecture Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+    body {
+      line-height: 1.6;
+      color: #222;
+      background-image:url('images/background2.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-attachment: fixed;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: #fff;
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      z-index: 100;
+    }
+    nav .logo { font-weight: 700; font-size: 26px; color: #0c2340; letter-spacing: 1px; }
+    nav ul { list-style: none; display: flex; gap: 40px; }
+    nav ul li { font-weight: 600; cursor: pointer; transition: color 0.3s; }
+    nav ul li:hover { color: #ff6b6b; }
+
+    section {
+      padding: 120px 60px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    section h1 {
+      font-size: 42px;
+      margin-bottom: 20px;
+      color: #f3f3f8;
+      font-weight: 700;
+    }
+    section p {
+      max-width: 800px;
+      text-align: center;
+      font-size: 18px;
+      color: #f9f7f7;
+      margin-bottom: 40px;
+    }
+
+    #home {
+      background: url('images/hero.jpg') no-repeat center center/cover;
+      color: #fdfcfc;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+    #home h1 { font-size: 56px; font-weight: 700; }
+    #home p { font-size: 22px; max-width: 650px; }
+
+    /* About Section */
+    #about {
+      flex-direction: row;
+      gap: 60px;
+      flex-wrap: wrap;
+      background: #f9f9f9;
+      padding: 120px 60px;
+    }
+    #about .about-image {
+      text-align: center;
+    }
+    #about img {
+      width: 350px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    #about .about-image h2 {
+      margin-top: 15px;
+      font-size: 26px;
+      font-weight: 700;
+      color: #0c2340;
+    }
+    #about .about-image p {
+      font-size: 18px;
+      color: #777;
+      margin-top: 5px;
+    }
+    #about .about-text { max-width: 600px; }
+    #about h1 { font-size: 40px; margin-bottom: 20px; color: #0c2340; }
+    #about p { font-size: 18px; color: #444; line-height: 1.8; }
+
+    /* Skills/Highlights */
+    .highlights {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .highlight {
+      flex: 1 1 250px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .highlight h3 {
+      font-size: 20px;
+      color: #0c2340;
+      margin-bottom: 10px;
+    }
+    .highlight p {
+      font-size: 16px;
+      color: #555;
+    }
+
+    #projects { background: #fff; text-align: center; }
+    #projects .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      width: 100%;
+      max-width: 1100px;
+    }
+    #projects .card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    #projects .card img { width: 100%; transition: transform 0.4s; }
+    #projects .card:hover img { transform: scale(1.1); }
+    #projects .overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(12, 35, 64, 0.85);
+      color: #fff;
+      padding: 20px;
+      transform: translateY(100%);
+      transition: transform 0.4s;
+    }
+    #projects .card:hover .overlay { transform: translateY(0); }
+    #projects .video-showcase {
+        margin-top: 60px;
+        text-align: center;
+        }
+
+        #projects .video-showcase h2 {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #0c2340;
+        }
+
+        #projects .video-showcase video {
+        width: 100%;
+        max-width: 800px;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+    #contact { background: #f9f9f9; text-align: center; }
+    #contact .socials {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    #contact .socials a {
+      font-size: 32px;
+      color: #0c2340;
+      transition: 0.3s;
+    }
+    #contact .socials a:hover { color: #ff6b6b; }
+    #contact form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    #contact form input,
+    #contact form textarea {
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      width: 100%;
+    }
+    #contact form button {
+      padding: 14px;
+      border: none;
+      background: #0c2340;
+      color: #fff;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #contact form button:hover { background: #ff6b6b; }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 14px;
+      color: #777;
+      background: #fff;
+      border-top: 1px solid #eee;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Surya Arch</div>
+    <ul>
+      <li onclick="scrollToSection('home')">HOME</li>
+      <li onclick="scrollToSection('about')">ABOUT</li>
+      <li onclick="scrollToSection('projects')">PROJECTS</li>
+      <li onclick="scrollToSection('contact')">CONTACT</li>
+    </ul>
+  </nav>
+
+  <section id="home">
+    <h1>Welcome to Dharitri Architecture</h1>
+    <p>Designing innovative spaces in Bangalore. Freelance Architect creating beautiful and functional architecture for clients.</p>
+  </section>
+
+  <section id="about" class="fade-in">
+    <div class="about-image">
+      <img src="images/Surya.png" alt="Surya">
+      <h2>Surya</h2>
+      <p>Freelance Architect | Bangalore</p>
+    </div>
+    <div class="about-text">
+      <h1>About Surya</h1>
+            <p>Surya is an innovative architect based in Bangalore. She designs and creates her own architectural projects, offering personalized services to clients as a freelancer. Her designs combine creativity, functionality, and elegance, making spaces truly unique.</p>
+
+      <div class="highlights">
+        <div class="highlight">
+          <h3>🏛 Modern Design</h3>
+          <p>Specializes in contemporary architecture with clean lines and functional spaces.</p>
+        </div>
+        <div class="highlight">
+          <h3>🌿 Sustainable Approach</h3>
+          <p>Focuses on eco-friendly designs that harmonize with the environment.</p>
+        </div>
+        <div class="highlight">
+          <h3>🤝 Client-Centered</h3>
+          <p>Works closely with clients to deliver personalized and elegant solutions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="fade-in">
+    <h1>Projects</h1>
+    <div class="grid">
+      <div class="card">
+        <img src="images/project1.png" alt="Project 1">
+        <div class="overlay"><p>Simplicity at every corner<br>
+            Client : Sahitha<br>
+            Location: Nellikkuzhi<br>
+            Area : 2000sqft<br>
+            Status : On going</p></div>
+      </div>
+      <div class="card">
+        <img src="images/project2.png" alt="Project 2">
+        <div class="overlay"><p>Simple contemporary exterior house design with a posh look.<br>
+            Plot area - 10 cent<br>
+            Building area - 2500 square feet<br>
+            Location - Erumalapady, Kothamangalam</p></div>
+      </div>
+      <div class="card">
+        <img src="images/project3.png" alt="Project 3">
+        <div class="overlay"><p>Where tradition meets contemporary elegance<br>
+            Client : Abhijith<br>
+            Location: Rajakkad, Idukki<br>
+            Area : 1700sqft<br>
+            Status : On going</p></div>
+      </div>
+      <div class="card">
+        <img src="images/project4.png" alt="Project 4">
+        <div class="overlay"><p>Bold lines, Clean edges<br>
+            Client : Mr. Kumar<br>
+            Location : Whitefield<br>
+            Site Area : 64'x33' feet plot<br>
+            Built up area : 7541 sqft</p></div>
+      </div>
+    </div>
+
+    <!-- Optional video showcase inside Projects -->
+    <div class="video-showcase">
+    <h2>Video Project Demo</h2>
+    <video controls>
+      <source src="videos/Hitham.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+  </section>
+
+  <section id="contact" class="fade-in">
+    <h1>Contact</h1>
+    <div class="socials">
+      <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/1234567890" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://www.linkedin.com/" target="_blank"><i class="fab fa-linkedin"></i></a>
+    </div>
+    <h2>Send us a message</h2>
+    <form id="contactForm">
+      <input type="text" placeholder="Name" name="name" required>
+      <input type="text" placeholder="Phone Number" name="phone" required>
+      <input type="email" placeholder="Email" name="email" required>
+      <textarea placeholder="Message" name="message" rows="5" required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2026 Surya Architecture. All Rights Reserved.
+  </footer>
+
+  <script>
+    // Smooth scroll to section
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Scroll-triggered fade-in animation
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = {
+      threshold: 0.2,
+      rootMargin: "0px 0px -50px 0px"
+    };
+    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+    faders.forEach(fader => {
+      appearOnScroll.observe(fader);
+    });
+
+    // Contact form submission
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Form submitted! Surya will receive your message.');
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
